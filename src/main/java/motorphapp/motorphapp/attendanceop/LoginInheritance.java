@@ -24,9 +24,9 @@ public class LoginInheritance extends LoginOps {
     reader.readLine();
     String line;
         while ((line = reader.readLine()) != null) {
-            String[] d = line.split(",", -1);
-            String user = d[0].trim();
-            String pass = d[1].trim();
+            String[] data = line.split(",", -1);
+            String user = data[0].trim();
+            String pass = data[1].trim();
             if (user.equals(username)&& pass.equals(password)){
                 return true;
                 }

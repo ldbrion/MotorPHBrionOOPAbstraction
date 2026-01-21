@@ -12,11 +12,8 @@ import javax.swing.table.DefaultTableModel;
  */
 public class EmpGUI extends javax.swing.JFrame {
     
-   private String empCsv = "data/MotorPH Employee Data.csv";
-   private DefaultTableModel model;
-    
-    public EmpGUI (String empCsv){ 
-        this.empCsv = empCsv; }
+    private String empCsv = "data/MotorPH Employee Data.csv";
+    private DefaultTableModel model;
 
     public String getEmpCsv() {
         return empCsv;
@@ -25,6 +22,8 @@ public class EmpGUI extends javax.swing.JFrame {
     public DefaultTableModel getModel() {
         return model;
     }
+    
+    
 
     /**
      * Creates new form EmpGUI
@@ -35,10 +34,10 @@ public class EmpGUI extends javax.swing.JFrame {
         setResizable(false);
         
         model = (DefaultTableModel) jTable1.getModel();
-        //LoadEmpCsvTable loader = new LoadEmpCsvTable(model, empCsv);
-        //loader.loadTable();
+        LoadCsvInheritance loader = new LoadCsvInheritance(model, empCsv);
+        loader.loadTable();
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -150,14 +149,14 @@ public class EmpGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jBAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAddActionPerformed
-        //AddEditEmpPanel myPanel = new AddEditEmpPanel(this);
-            //this.setContentPane(myPanel);
+            AddEditEmpPanel myPanel = new AddEditEmpPanel(this);
+            this.setContentPane(myPanel);
             this.revalidate();
             this.repaint();
     }//GEN-LAST:event_jBAddActionPerformed
 
     private void jBExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBExitActionPerformed
-        this.setVisible(false);
+            dispose();
     }//GEN-LAST:event_jBExitActionPerformed
 
     /**

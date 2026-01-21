@@ -92,9 +92,9 @@ public class Login extends javax.swing.JFrame {
         LoginInheritance login = new LoginInheritance();
         if (login.loginAuth(username.getText().trim(), password.getText().trim())){
             JOptionPane.showMessageDialog(null, "Login Succesfull", "Info", JOptionPane.INFORMATION_MESSAGE);
-            EmpGUI empFrame = new EmpGUI();
-            empFrame.setVisible(true);
             dispose();
+            EmpGUI empFrame = new EmpGUI();
+            empFrame.setVisible(true); 
         }else{
             JOptionPane.showMessageDialog(null, "Invalid Credentials", "Warning!", JOptionPane.INFORMATION_MESSAGE);
         }
